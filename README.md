@@ -4,4 +4,6 @@ Android workout app (Kotlin, Jetpack Compose). Pick exercises, then (in the futu
 
 Full documentation: [docs/README.md](docs/README.md)
 
+Contributors using AI coding agents: see [AGENTS.md](AGENTS.md).
+
 Quick start: open the folder in Android Studio, or run `./gradlew installDebug` with a phone connected.
