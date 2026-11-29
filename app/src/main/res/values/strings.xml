@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NPNG</string>
+    <string name="splash_title">NPNG</string>
+    <string name="select_exercises_title">Select your exercises</string>
+    <string name="go_button">GO</string>
+    <string name="selected_count">%1$d selected</string>
+    <string name="workout_title">Your workout</string>
+</resources>

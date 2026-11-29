@@ -1,0 +1,53 @@
+# Project overview
+
+## Vision
+NPNG ("No Pain No Gain") is an Android workout app. The long-term goal:
+
+- A large catalogue of exercises (~1000), classified by muscle group, sport and difficulty.
+- The user picks exercises to build a training session.
+- During the session, each exercise is displayed for a defined time, then the app moves
+  to the next one, so the user knows what to do without looking at a list.
+
+The project grows step by step. Current priority: **a strong, simple foundation**.
+Look and feel is explicitly NOT a priority yet.
+
+## Requirements implemented (version 0.1.0)
+
+1. Portrait only, no screen rotation.
+2. **Screen 1 – Splash:** shows the text "NPNG" centered for 3 seconds
+   (a logo/image will be provided later), then goes to screen 2.
+3. **Screen 2 – Exercise selection:**
+   - Scrollable list of 20 placeholder exercises, one per line, name only.
+   - Each exercise has an ID (1..20) not shown as such in the list.
+   - Tap a row to select / unselect it. The app tracks the **selection order**
+     (selected rows show `#1`, `#2`, ...).
+   - Bottom: a "GO" button, enabled only when at least 1 exercise is selected
+     (up to all of them).
+4. **Screen 3 – Selected exercises:** shows the selected exercises in the order they were
+   selected. System back returns to screen 2 with the selection preserved.
+
+## Current status
+
+- Builds and runs; tested manually on a physical phone.
+- 4 unit tests (selection logic) pass.
+- Data is a hard-coded in-memory list of 20 made-up exercises.
+- No launcher icon yet (default Android icon), no logo, no custom theme.
+- No persistence: the selection lives only in memory.
+
+## Known limitations / TODO (small)
+
+- Selection is lost if Android kills the app process in the background
+  (fix: `SavedStateHandle`).
+- The Android 12+ system splash (default icon) appears briefly before our 3 s splash screen.
+- No instrumented/UI tests yet.
+- Placeholder exercise names are in English and hard-coded in `ExerciseRepository.kt`
+  (not localized).
+
+## Suggested roadmap (not committed)
+
+1. Launcher icon + logo on splash (and matching system splash).
+2. Persist data in a database (Room) and move exercises out of code (seed data / JSON asset).
+3. Exercise metadata: muscle group(s), sport, difficulty; filtering and search on screen 2.
+4. Session runner: per-exercise duration, timer, auto-advance, pause/stop; keep screen on.
+5. Saved workouts / history.
+6. Real theme and design, localization, dependency injection if the graph grows (Hilt).

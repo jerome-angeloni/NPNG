@@ -1,0 +1,50 @@
+# Technical decisions
+
+## Stack
+
+| Choice | Reason |
+|---|---|
+| **Kotlin** | Standard, first-class Android language. |
+| **Jetpack Compose + Material 3** | Modern declarative UI; little boilerplate; easy to restyle later. No XML layouts to maintain. |
+| **Single Activity + Navigation Compose** (string routes) | Simplest navigation for 3 screens. Type-safe routes (kotlinx.serialization) can be adopted when routes get arguments. |
+| **MVVM + StateFlow** | Lifecycle-aware state holder, survives configuration changes, easily unit-tested. |
+| **Repository interface** | Isolates data source so in-memory list can later become Room/DB/remote without touching the UI. |
+| **Single Gradle module** | Enough for now; split into modules only if build times or boundaries demand it. |
+| **No DI framework (yet)** | Only one ViewModel/dependency. Manual factory is explicit and simple. Hilt is a candidate later. |
+| **Version catalog** (`gradle/libs.versions.toml`) | Single place for dependency/plugin versions. |
+| **Gradle Kotlin DSL** (`*.gradle.kts`) | Type-safe build scripts; Android Studio default. |
+| **Android theme `android:Theme.Material.Light.NoActionBar`** | Avoids the AppCompat/Material Components dependency; Compose draws everything. |
+
+## Versions (as of creation, Nov 2026)
+
+| Item | Version |
+|---|---|
+| Android Gradle Plugin | 9.5.3 |
+| Gradle (wrapper) | 9.6.0 |
+| Kotlin / Compose compiler plugin | 2.4.21 |
+| Compose BOM | 2026.11.01 |
+| Activity Compose | 1.13.0 |
+| Navigation Compose | 2.10.2 |
+| Lifecycle | 2.11.1 |
+| compileSdk | 37.1 (`release(37) { minorApiLevel = 1 }`) |
+| targetSdk | 37 |
+| minSdk | 26 (Android 8.0) |
+| JDK | 25 on the dev machine (AGP 9.5 requires >= 17) |
+
+## Notes and gotchas
+
+- **AGP 9 has built-in Kotlin.** There is no `org.jetbrains.kotlin.android` plugin in the build;
+  only the Compose compiler plugin `org.jetbrains.kotlin.plugin.compose` is applied.
+- **compileSdk 37.1:** the latest Compose libraries require compile against 37.1+.
+  Gradle auto-downloads that SDK platform if missing (requires accepted SDK licenses).
+- **Why Gradle 9.6 / AGP 9.5:** the dev machine only has JDK 25, which Gradle 8.x cannot run on.
+  Gradle 9.x + AGP 9.x supports it.
+- **Portrait lock** is done in the manifest, not in code.
+- **`local.properties`** (`sdk.dir=...`) is machine specific and git-ignored;
+  Android Studio regenerates it on open.
+- Material 3 `Checkbox(onCheckedChange = null)` inside a `toggleable` row: the whole row is the
+  click target and accessibility role; the checkbox is display-only.
+- `LazyColumn` items use stable `key = id` so selection state stays correct when the list changes
+  (important for the future 1000-item/filterable list).
+- Lookup of selected exercises uses an ID -> Exercise map (O(1)), but `selectedIds.indexOf(id)`
+  per row is O(selection size); fine for now, revisit if selection/lists become very large.
