@@ -12,7 +12,7 @@ app/src/main/java/com/npng/app/
 ├── MainActivity.kt                      Entry point; edge-to-edge, MaterialTheme, NpngNavHost
 ├── data/
 │   ├── Exercise.kt                      data class Exercise(id: Int, name: String)
-│   └── ExerciseRepository.kt            interface + InMemoryExerciseRepository (20 placeholders)
+│   └── ExerciseRepository.kt            interface + InMemoryExerciseRepository (30 placeholders)
 └── ui/
     ├── navigation/NpngNavHost.kt        Routes + NavHost + creation of the shared ViewModel
     ├── splash/SplashScreen.kt           3 s splash, then calls onFinished()

@@ -30,6 +30,16 @@ class InMemoryExerciseRepository : ExerciseRepository {
             "Diamond push-ups",
             "Superman",
             "Bicycle crunches",
+            "Box jumps",
+            "Jump rope",
+            "Bear crawl",
+            "Shadow boxing",
+            "Side lunges",
+            "Inchworm",
+            "Frog jumps",
+            "Spiderman push-ups",
+            "Crab walk",
+            "Squat jumps",
         ).mapIndexed { index, name -> Exercise(id = index + 1, name = name) }
     }
 }

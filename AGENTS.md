@@ -50,7 +50,7 @@ Run unit tests after any change to ViewModel or data logic.
 - Do not commit `.idea/`, `.gradle/`, `build/` output or APKs (see `.gitignore`).
 
 ## Current status (v0.1.0)
-Splash (3 s) -> exercise selection (20 hard-coded placeholders, ordered selection, GO button)
+Splash (3 s) -> exercise selection (30 hard-coded placeholders, ordered selection, GO button)
 -> selected exercises list. 4 unit tests pass. Tested on a physical phone.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)

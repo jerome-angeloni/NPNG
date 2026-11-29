@@ -17,7 +17,8 @@ Look and feel is explicitly NOT a priority yet.
 2. **Screen 1 – Splash:** shows the text "NPNG" centered for 3 seconds
    (a logo/image will be provided later), then goes to screen 2.
 3. **Screen 2 – Exercise selection:**
-   - Scrollable list of 20 placeholder exercises, one per line, name only.
+   - Scrollable list of 30 placeholder exercises, one per line, name only.
+     (20 bodyweight + 10 sport-oriented; full list in [exercises.txt](exercises.txt).)
    - Each exercise has an ID (1..20) not shown as such in the list.
    - Tap a row to select / unselect it. The app tracks the **selection order**
      (selected rows show `#1`, `#2`, ...).
@@ -30,7 +31,7 @@ Look and feel is explicitly NOT a priority yet.
 
 - Builds and runs; tested manually on a physical phone.
 - 4 unit tests (selection logic) pass.
-- Data is a hard-coded in-memory list of 20 made-up exercises.
+- Data is a hard-coded in-memory list of 30 made-up exercises.
 - No launcher icon yet (default Android icon), no logo, no custom theme.
 - No persistence: the selection lives only in memory.
 
