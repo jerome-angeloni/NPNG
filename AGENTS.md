@@ -63,6 +63,6 @@ Splash (3 s) -> exercise selection (20 hard-coded placeholders, ordered selectio
 Known small issue: selection is lost on process death (fix with `SavedStateHandle`).
 
 ## Git / publishing
-- Branch: `main`. GitHub repo: `NPNG` (public), owner to be confirmed.
+- Branch: `main`. GitHub repo: https://github.com/jerome-angeloni/NPNG (public).
 - Commit author for this repo: `Jay <angeloni_jerome@yahoo.fr>` (set locally, not globally).
 - Ask the user before pushing, force-pushing or rewriting history once the repo is published.
