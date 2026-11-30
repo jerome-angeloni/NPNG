@@ -47,18 +47,17 @@ sdk.dir=/home/<user>/Android/Sdk
 
 ## Adding or changing exercise pictures
 
-1. Put the full-size originals in `assets/workouts/` (repository root) and run
-   `assets/thumbnails_creation.py` (needs Pillow) from the `assets/` folder. It writes
-   `workouts/full/` (untouched copies) and `workouts/thumbnails/` (192x192 WebP).
-2. Copy both folders into the app module:
-   ```bash
-   cp assets/workouts/thumbnails/*.webp app/src/main/assets/workouts/thumbnails/
-   cp assets/workouts/full/*.jpeg     app/src/main/assets/workouts/full/
-   ```
-3. Add the `thumbnail` / `image` paths to the exercise in `ExerciseRepository.kt`
-   (paths are relative to `assets/`, e.g. `workouts/thumbnails/21-box-jumps.webp`).
-   File names follow `<id>-<slug>`; `slug` does not have to match the display name.
-4. Rebuild; check the APK contains them: `unzip -l app/build/outputs/apk/debug/app-debug.apk | grep assets/workouts`.
+Pictures live only in the repository-level `assets/` folder, which the build uses directly
+(see `app/build.gradle.kts`), so there is no copy step.
+
+1. Put the full-size original in `assets/workouts/full/`, named `<id>-<slug>.jpeg`
+   (the slug is free-form, e.g. `21-box-jumps.jpeg`).
+2. Generate its thumbnail: `python3 tools/thumbnails_creation.py` (needs Pillow). This writes
+   `assets/workouts/thumbnails/<id>-<slug>.webp` for every picture in `full/`.
+3. Add the paths to the exercise in `ExerciseRepository.kt`, relative to `assets/`, e.g.
+   `workouts/thumbnails/21-box-jumps.webp` and `workouts/full/21-box-jumps.jpeg`.
+4. Rebuild and check the APK contains them:
+   `unzip -l app/build/outputs/apk/debug/app-debug.apk | grep assets/workouts`.
 
 ## Troubleshooting
 

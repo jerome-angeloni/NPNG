@@ -53,6 +53,9 @@
   catalogue straightforward. Downside: `painterResource` cannot be used, hence the small
   `AssetImage` loader (decode + `inSampleSize` + `LruCache`) instead of adding an image
   library such as Coil for one screen.
+- **One copy of the pictures.** `assets/` sits at the repository root (outside the app module)
+  and is registered as an asset source directory in `app/build.gradle.kts`, so the originals
+  and their thumbnails are neither duplicated in git nor copied by hand.
 - **Thumbnails are WebP (192x192, ~2 KB each), full pictures are JPEG originals.**
   The list shows thumbnails only; the 14 MB of full-size pictures are bundled ahead of the
   session screen, which is why the debug APK is ~27 MB. Revisit (compressed/WebP full images,

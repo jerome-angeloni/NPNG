@@ -22,7 +22,8 @@ app/src/main/java/com/npng/app/
     │   └── ExerciseSelectionScreen.kt     Screen 2 (list + GO button)
     └── workout/SelectedExercisesScreen.kt Screen 3 (ordered list)
 app/src/test/.../ExerciseSelectionViewModelTest.kt   Unit tests of selection logic
-app/src/main/assets/workouts/                        Bundled pictures (see "Images" below)
+assets/workouts/                                     Pictures, packaged as assets (see "Images")
+tools/thumbnails_creation.py                         Regenerates the thumbnails from the full pictures
 ```
 
 ## Images
@@ -32,10 +33,17 @@ app/src/main/assets/workouts/                        Bundled pictures (see "Imag
 - `workouts/thumbnails/<id>-<slug>.webp` – 192x192, used in lists.
 - `workouts/full/<id>-<slug>.jpeg` – 832x1248 original, for the session screen.
 
-Both fields are nullable so an exercise without a picture still works. The master copies
-live in `assets/workouts/` at the repository root (outside the app module) together with
-`assets/thumbnails_creation.py`, the script that produced the thumbnails; the copies in
-`app/src/main/assets/` are the ones shipped in the APK.
+Both fields are nullable so an exercise without a picture still works.
+
+The pictures exist **once**, in the repository-level `assets/` folder. `app/build.gradle.kts`
+adds it as an extra asset source directory:
+
+```kotlin
+sourceSets { getByName("main") { assets.srcDir(rootDir.resolve("assets")) } }
+```
+
+so nothing is copied into the app module. `tools/thumbnails_creation.py` regenerates the
+thumbnails from `assets/workouts/full/`.
 
 `AssetImage` decodes off the main thread, downsamples to the requested pixel size
 (`inSampleSize`) and keeps results in an `LruCache` (64 entries), so rows scrolling back

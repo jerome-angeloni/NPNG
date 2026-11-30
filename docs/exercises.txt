@@ -1,6 +1,6 @@
 # NPNG - Exercise list (30)
 # Source of truth: app/src/main/java/com/npng/app/data/ExerciseRepository.kt
-# Pictures: app/src/main/assets/workouts/{thumbnails,full}/<id>-<slug>.{webp,jpeg}
+# Pictures: assets/workouts/{thumbnails,full}/<id>-<slug>.{webp,jpeg} (repo root)
 # ID | name | thumbnail | full-size picture
 
  1 | Push-ups             | 1-push-ups.webp                  | 1-push-ups.jpeg

@@ -28,6 +28,15 @@ android {
     buildFeatures {
         compose = true
     }
+
+    sourceSets {
+        getByName("main") {
+            // Pictures live once, in the repository-level assets/ folder, instead of being
+            // copied into the app module. Paths in the code are relative to assets/
+            // (e.g. "workouts/thumbnails/1-push-ups.webp").
+            assets.srcDir(rootDir.resolve("assets"))
+        }
+    }
 }
 
 dependencies {

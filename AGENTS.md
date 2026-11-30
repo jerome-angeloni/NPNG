@@ -41,7 +41,8 @@ Run unit tests after any change to ViewModel or data logic.
 - Keep all dependency and plugin versions in `gradle/libs.versions.toml`.
 - Unit-test ViewModel logic (see `ExerciseSelectionViewModelTest`).
 - Show bundled pictures with `AssetImage(assetPath = ...)`, never `painterResource`:
-  images live in `app/src/main/assets/workouts/` and are referenced by path strings.
+  images live in `assets/` at the repository root (an extra asset source dir declared in
+  `app/build.gradle.kts`) and are referenced by path strings.
 - Match the surrounding code style; keep comments sparse.
 
 ## Gotchas
