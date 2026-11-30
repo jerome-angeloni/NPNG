@@ -40,6 +40,8 @@ Run unit tests after any change to ViewModel or data logic.
 - New screens go in `ui/<feature>/`; add the route in `NpngNavHost.kt`.
 - Keep all dependency and plugin versions in `gradle/libs.versions.toml`.
 - Unit-test ViewModel logic (see `ExerciseSelectionViewModelTest`).
+- Show bundled pictures with `AssetImage(assetPath = ...)`, never `painterResource`:
+  images live in `app/src/main/assets/workouts/` and are referenced by path strings.
 - Match the surrounding code style; keep comments sparse.
 
 ## Gotchas
@@ -50,8 +52,9 @@ Run unit tests after any change to ViewModel or data logic.
 - Do not commit `.idea/`, `.gradle/`, `build/` output or APKs (see `.gitignore`).
 
 ## Current status (v0.1.0)
-Splash (3 s) -> exercise selection (30 hard-coded placeholders, ordered selection, GO button)
+Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, GO button)
 -> selected exercises list. 4 unit tests pass. Tested on a physical phone.
+Squats (#4) has no picture yet and shows a placeholder.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)
 1. Launcher icon and splash logo.

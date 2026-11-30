@@ -11,9 +11,10 @@ Single-module Android app, Kotlin + Jetpack Compose, **MVVM** with unidirectiona
 app/src/main/java/com/npng/app/
 ├── MainActivity.kt                      Entry point; edge-to-edge, MaterialTheme, NpngNavHost
 ├── data/
-│   ├── Exercise.kt                      data class Exercise(id: Int, name: String)
-│   └── ExerciseRepository.kt            interface + InMemoryExerciseRepository (30 placeholders)
+│   ├── Exercise.kt                      data class Exercise(id, name, thumbnail, image)
+│   └── ExerciseRepository.kt            interface + InMemoryExerciseRepository (30 exercises)
 └── ui/
+    ├── components/AssetImage.kt         Composable that loads/downscales/caches images from assets
     ├── navigation/NpngNavHost.kt        Routes + NavHost + creation of the shared ViewModel
     ├── splash/SplashScreen.kt           3 s splash, then calls onFinished()
     ├── exercises/
@@ -21,7 +22,25 @@ app/src/main/java/com/npng/app/
     │   └── ExerciseSelectionScreen.kt     Screen 2 (list + GO button)
     └── workout/SelectedExercisesScreen.kt Screen 3 (ordered list)
 app/src/test/.../ExerciseSelectionViewModelTest.kt   Unit tests of selection logic
+app/src/main/assets/workouts/                        Bundled pictures (see "Images" below)
 ```
+
+## Images
+
+`Exercise.thumbnail` and `Exercise.image` are **paths inside `assets/`**, not resource IDs:
+
+- `workouts/thumbnails/<id>-<slug>.webp` – 192x192, used in lists.
+- `workouts/full/<id>-<slug>.jpeg` – 832x1248 original, for the session screen.
+
+Both fields are nullable so an exercise without a picture still works. The master copies
+live in `assets/workouts/` at the repository root (outside the app module) together with
+`assets/thumbnails_creation.py`, the script that produced the thumbnails; the copies in
+`app/src/main/assets/` are the ones shipped in the APK.
+
+`AssetImage` decodes off the main thread, downsamples to the requested pixel size
+(`inSampleSize`) and keeps results in an `LruCache` (64 entries), so rows scrolling back
+into view are not decoded again. Images are decorative (`contentDescription = null`)
+because the name is displayed next to them.
 
 ## Layers and data flow
 
@@ -73,6 +92,7 @@ String routes in `Routes`: `splash` -> `exercise_selection` -> `selected_exercis
 | Future feature | Where to hook in |
 |---|---|
 | 1000 exercises with muscle/sport/difficulty | Extend `Exercise`; implement `ExerciseRepository` with Room; ViewModel gets filter state |
+| Session screen with the full-size picture | New `ui/session/` package; call `AssetImage(exercise.image, requestedSizePx = <screen width>)` |
 | Timed session | New `ui/session/` package with its own ViewModel (input: ordered list of exercise IDs + durations); new route after GO |
 | Dependency injection | Replace `ExerciseSelectionViewModel.Factory` with Hilt when the graph grows |
 | Survive process death | `SavedStateHandle` in the ViewModel for `selectedIds` |

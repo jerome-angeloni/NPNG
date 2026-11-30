@@ -1,34 +1,35 @@
-# NPNG – Exercise list (30)
+# NPNG - Exercise list (30)
 # Source of truth: app/src/main/java/com/npng/app/data/ExerciseRepository.kt
-# IDs are the selection order index used by the app (1-based).
+# Pictures: app/src/main/assets/workouts/{thumbnails,full}/<id>-<slug>.{webp,jpeg}
+# ID | name | thumbnail | full-size picture
 
-1.  Push-ups
-2.  Sit-ups
-3.  Pull-ups
-4.  Squats
-5.  Lunges
-6.  Plank
-7.  Burpees
-8.  Jumping jacks
-9.  Mountain climbers
-10. Dips
-11. Crunches
-12. Leg raises
-13. Glute bridges
-14. Calf raises
-15. Wall sit
-16. High knees
-17. Russian twists
-18. Diamond push-ups
-19. Superman
-20. Bicycle crunches
-21. Box jumps
-22. Jump rope
-23. Bear crawl
-24. Shadow boxing
-25. Side lunges
-26. Inchworm
-27. Frog jumps
-28. Spiderman push-ups
-29. Crab walk
-30. Squat jumps
+ 1 | Push-ups             | 1-push-ups.webp                  | 1-push-ups.jpeg
+ 2 | Sit-ups              | 2-sit-ups.webp                   | 2-sit-ups.jpeg
+ 3 | Pull-ups             | 3-pull-ups.webp                  | 3-pull-ups.jpeg
+ 4 | Squats               | (none yet)                       | (none yet)
+ 5 | Lunges               | 5-lunges.webp                    | 5-lunges.jpeg
+ 6 | Plank                | 6-plank.webp                     | 6-plank.jpeg
+ 7 | Burpees              | 7-burpees.webp                   | 7-burpees.jpeg
+ 8 | Jumping jacks        | 8-jumping-jacks.webp             | 8-jumping-jacks.jpeg
+ 9 | Mountain climbers    | 9-moutain-climbers.webp          | 9-moutain-climbers.jpeg
+10 | Dips                 | 10-dips.webp                     | 10-dips.jpeg
+11 | Crunches             | 11-crunches.webp                 | 11-crunches.jpeg
+12 | Leg raises           | 12-leg-raises2.webp              | 12-leg-raises2.jpeg
+13 | Glute bridges        | 13-glute-bridges.webp            | 13-glute-bridges.jpeg
+14 | Calf raises          | 14-calf-raises.webp              | 14-calf-raises.jpeg
+15 | Wall sit             | 15-wall-sit.webp                 | 15-wall-sit.jpeg
+16 | High knees           | 16-high-knees.webp               | 16-high-knees.jpeg
+17 | Russian twists       | 17-russian-twists.webp           | 17-russian-twists.jpeg
+18 | Diamond push-ups     | 18-diamond-push-ups.webp         | 18-diamond-push-ups.jpeg
+19 | Superman             | 19-superman.webp                 | 19-superman.jpeg
+20 | Bicycle crunches     | 20-bicycle-crunches.webp         | 20-bicycle-crunches.jpeg
+21 | Box jumps            | 21-box-jumps.webp                | 21-box-jumps.jpeg
+22 | Jump rope            | 22-jump-rope.webp                | 22-jump-rope.jpeg
+23 | Bear crawl           | 23-bear-crawl.webp               | 23-bear-crawl.jpeg
+24 | Shadow boxing        | 24-shadow-boxing.webp            | 24-shadow-boxing.jpeg
+25 | Side lunges          | 25-side-lunges.webp              | 25-side-lunges.jpeg
+26 | Inchworm             | 26-inchworm.webp                 | 26-inchworm.jpeg
+27 | Frog jumps           | 27-frog-jump.webp                | 27-frog-jump.jpeg
+28 | Spiderman push-ups   | 28-spiderman-push-ups.webp       | 28-spiderman-push-ups.jpeg
+29 | Crab walk            | 29-crab-walk.webp                | 29-crab-walk.jpeg
+30 | Squat jumps          | 30-squat-jump.webp               | 30-squat-jump.jpeg

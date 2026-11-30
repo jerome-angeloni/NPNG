@@ -48,3 +48,14 @@
   (important for the future 1000-item/filterable list).
 - Lookup of selected exercises uses an ID -> Exercise map (O(1)), but `selectedIds.indexOf(id)`
   per row is O(selection size); fine for now, revisit if selection/lists become very large.
+- **Pictures live in `assets/`, not in `res/drawable`.** They are addressed by a string path,
+  which keeps the data model independent of generated `R` ids and makes a future Room/JSON
+  catalogue straightforward. Downside: `painterResource` cannot be used, hence the small
+  `AssetImage` loader (decode + `inSampleSize` + `LruCache`) instead of adding an image
+  library such as Coil for one screen.
+- **Thumbnails are WebP (192x192, ~2 KB each), full pictures are JPEG originals.**
+  The list shows thumbnails only; the 14 MB of full-size pictures are bundled ahead of the
+  session screen, which is why the debug APK is ~27 MB. Revisit (compressed/WebP full images,
+  or download on demand) before a Play Store release.
+- **Bottom bar insets:** the app is edge-to-edge, so the GO button column applies
+  `navigationBarsPadding()`; without it the button sits under the Android navigation bar.

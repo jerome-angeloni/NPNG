@@ -45,6 +45,21 @@ sdk.dir=/home/<user>/Android/Sdk
 - Keep versions in `gradle/libs.versions.toml`.
 - Unit-test ViewModel logic (see `ExerciseSelectionViewModelTest`).
 
+## Adding or changing exercise pictures
+
+1. Put the full-size originals in `assets/workouts/` (repository root) and run
+   `assets/thumbnails_creation.py` (needs Pillow) from the `assets/` folder. It writes
+   `workouts/full/` (untouched copies) and `workouts/thumbnails/` (192x192 WebP).
+2. Copy both folders into the app module:
+   ```bash
+   cp assets/workouts/thumbnails/*.webp app/src/main/assets/workouts/thumbnails/
+   cp assets/workouts/full/*.jpeg     app/src/main/assets/workouts/full/
+   ```
+3. Add the `thumbnail` / `image` paths to the exercise in `ExerciseRepository.kt`
+   (paths are relative to `assets/`, e.g. `workouts/thumbnails/21-box-jumps.webp`).
+   File names follow `<id>-<slug>`; `slug` does not have to match the display name.
+4. Rebuild; check the APK contains them: `unzip -l app/build/outputs/apk/debug/app-debug.apk | grep assets/workouts`.
+
 ## Troubleshooting
 
 | Symptom | Fix |

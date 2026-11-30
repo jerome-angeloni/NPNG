@@ -17,13 +17,14 @@ Look and feel is explicitly NOT a priority yet.
 2. **Screen 1 – Splash:** shows the text "NPNG" centered for 3 seconds
    (a logo/image will be provided later), then goes to screen 2.
 3. **Screen 2 – Exercise selection:**
-   - Scrollable list of 30 placeholder exercises, one per line, name only.
-     (20 bodyweight + 10 sport-oriented; full list in [exercises.txt](exercises.txt).)
-   - Each exercise has an ID (1..20) not shown as such in the list.
+   - Scrollable list of 30 exercises. Each row shows a checkbox, the exercise
+     thumbnail (56 dp) and the name. (20 bodyweight + 10 sport-oriented; full list in
+     [exercises.txt](exercises.txt).)
+   - Each exercise has an ID (1..30), not shown as such in the list.
    - Tap a row to select / unselect it. The app tracks the **selection order**
      (selected rows show `#1`, `#2`, ...).
-   - Bottom: a "GO" button, enabled only when at least 1 exercise is selected
-     (up to all of them).
+   - Bottom: a "GO" button (64 dp high), enabled only when at least 1 exercise is
+     selected (up to all of them). It sits above the Android navigation bar.
 4. **Screen 3 – Selected exercises:** shows the selected exercises in the order they were
    selected. System back returns to screen 2 with the selection preserved.
 
@@ -31,7 +32,10 @@ Look and feel is explicitly NOT a priority yet.
 
 - Builds and runs; tested manually on a physical phone.
 - 4 unit tests (selection logic) pass.
-- Data is a hard-coded in-memory list of 30 made-up exercises.
+- Data is a hard-coded in-memory catalogue of 30 exercises.
+- Pictures are bundled: a 192x192 WebP thumbnail per exercise (120 KB in total) and the
+  full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
+- 29 of the 30 exercises have pictures; Squats (#4) shows a grey placeholder.
 - No launcher icon yet (default Android icon), no logo, no custom theme.
 - No persistence: the selection lives only in memory.
 
@@ -41,13 +45,15 @@ Look and feel is explicitly NOT a priority yet.
   (fix: `SavedStateHandle`).
 - The Android 12+ system splash (default icon) appears briefly before our 3 s splash screen.
 - No instrumented/UI tests yet.
-- Placeholder exercise names are in English and hard-coded in `ExerciseRepository.kt`
+- Squats (#4) has no picture yet (placeholder shown in the list).
+- Exercise names are in English and hard-coded in `ExerciseRepository.kt`
   (not localized).
 
 ## Suggested roadmap (not committed)
 
 1. Launcher icon + logo on splash (and matching system splash).
 2. Persist data in a database (Room) and move exercises out of code (seed data / JSON asset).
+   Pictures would move to the filesystem/app-specific storage at that point.
 3. Exercise metadata: muscle group(s), sport, difficulty; filtering and search on screen 2.
 4. Session runner: per-exercise duration, timer, auto-advance, pause/stop; keep screen on.
 5. Saved workouts / history.
