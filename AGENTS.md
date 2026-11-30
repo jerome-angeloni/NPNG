@@ -50,7 +50,7 @@ Run unit tests after any change to ViewModel or data logic.
 - Keep `minorApiLevel = 1` for compileSdk (needed by current Compose libraries).
 - `local.properties` is machine specific and git-ignored; never commit it.
 - `ExerciseSelectionViewModel` is Activity-scoped and shared by screens 2 and 3 (no nav arguments).
-- Do not commit `.idea/`, `.gradle/`, `build/` output or APKs (see `.gitignore`).
+- Do not commit `.idea/`, `.gradle/`, `.kotlin/`, `build/` output or APKs (see `.gitignore`).
 
 ## Current status (v0.1.0)
 Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, GO button)
