@@ -6,7 +6,7 @@
  1 | Push-ups             | 1-push-ups.webp                  | 1-push-ups.jpeg
  2 | Sit-ups              | 2-sit-ups.webp                   | 2-sit-ups.jpeg
  3 | Pull-ups             | 3-pull-ups.webp                  | 3-pull-ups.jpeg
- 4 | Squats               | (none yet)                       | (none yet)
+ 4 | Squats               | 4-squats.webp                    | 4-squats.jpeg
  5 | Lunges               | 5-lunges.webp                    | 5-lunges.jpeg
  6 | Plank                | 6-plank.webp                     | 6-plank.jpeg
  7 | Burpees              | 7-burpees.webp                   | 7-burpees.jpeg

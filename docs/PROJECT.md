@@ -33,9 +33,8 @@ Look and feel is explicitly NOT a priority yet.
 - Builds and runs; tested manually on a physical phone.
 - 4 unit tests (selection logic) pass.
 - Data is a hard-coded in-memory catalogue of 30 exercises.
-- Pictures are bundled: a 192x192 WebP thumbnail per exercise (120 KB in total) and the
-  full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
-- 29 of the 30 exercises have pictures; Squats (#4) shows a grey placeholder.
+- Pictures are bundled for all 30 exercises: a 192x192 WebP thumbnail (120 KB in total) and
+  the full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
 - No launcher icon yet (default Android icon), no logo, no custom theme.
 - No persistence: the selection lives only in memory.
 
@@ -45,7 +44,6 @@ Look and feel is explicitly NOT a priority yet.
   (fix: `SavedStateHandle`).
 - The Android 12+ system splash (default icon) appears briefly before our 3 s splash screen.
 - No instrumented/UI tests yet.
-- Squats (#4) has no picture yet (placeholder shown in the list).
 - Exercise names are in English and hard-coded in `ExerciseRepository.kt`
   (not localized).
 

@@ -18,7 +18,7 @@ class InMemoryExerciseRepository : ExerciseRepository {
             Exercise(1, "Push-ups", "workouts/thumbnails/1-push-ups.webp", "workouts/full/1-push-ups.jpeg"),
             Exercise(2, "Sit-ups", "workouts/thumbnails/2-sit-ups.webp", "workouts/full/2-sit-ups.jpeg"),
             Exercise(3, "Pull-ups", "workouts/thumbnails/3-pull-ups.webp", "workouts/full/3-pull-ups.jpeg"),
-            Exercise(4, "Squats"),
+            Exercise(4, "Squats", "workouts/thumbnails/4-squats.webp", "workouts/full/4-squats.jpeg"),
             Exercise(5, "Lunges", "workouts/thumbnails/5-lunges.webp", "workouts/full/5-lunges.jpeg"),
             Exercise(6, "Plank", "workouts/thumbnails/6-plank.webp", "workouts/full/6-plank.jpeg"),
             Exercise(7, "Burpees", "workouts/thumbnails/7-burpees.webp", "workouts/full/7-burpees.jpeg"),

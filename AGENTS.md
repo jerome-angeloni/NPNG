@@ -55,7 +55,7 @@ Run unit tests after any change to ViewModel or data logic.
 ## Current status (v0.1.0)
 Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, GO button)
 -> selected exercises list. 4 unit tests pass. Tested on a physical phone.
-Squats (#4) has no picture yet and shows a placeholder.
+All 30 exercises have a thumbnail and a full-size picture.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)
 1. Launcher icon and splash logo.
