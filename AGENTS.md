@@ -60,7 +60,7 @@ Run unit tests after any change to ViewModel or data logic.
 Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, NEXT button)
 -> workout settings (wheel pickers: workout time 10-120 s, default 45; rest time 5-60 s,
 default 15; remembered across restarts; GO button) -> selected exercises list with the timings
-on top. 8 unit tests pass. Screens 1-2 were tested on a physical phone; screen 3 was not yet.
+on top. 8 unit tests pass. All screens tested manually on a physical phone.
 All 30 exercises have a thumbnail and a full-size picture.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)

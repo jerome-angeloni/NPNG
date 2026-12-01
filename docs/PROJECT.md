@@ -38,8 +38,8 @@ Look and feel is explicitly NOT a priority yet.
 
 - Builds and runs; tested manually on a physical phone.
 - 8 unit tests pass (4 selection logic, 4 workout settings).
-- Screen 3 (wheel pickers) and the NEXT/GO flow were built and unit-tested but not yet
-  checked on a physical phone.
+- Screens 1 to 4 (including the wheel pickers and the NEXT/GO flow) were checked on a
+  physical phone.
 - Data is a hard-coded in-memory catalogue of 30 exercises.
 - Pictures are bundled for all 30 exercises: a 192x192 WebP thumbnail (120 KB in total) and
   the full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
