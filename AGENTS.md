@@ -49,12 +49,18 @@ Run unit tests after any change to ViewModel or data logic.
 - AGP 9 has built-in Kotlin: do NOT add the `org.jetbrains.kotlin.android` plugin.
 - Keep `minorApiLevel = 1` for compileSdk (needed by current Compose libraries).
 - `local.properties` is machine specific and git-ignored; never commit it.
-- `ExerciseSelectionViewModel` is Activity-scoped and shared by screens 2 and 3 (no nav arguments).
+- `ExerciseSelectionViewModel` and `WorkoutSettingsViewModel` are Activity-scoped and shared by
+  the screens (no nav arguments). Screen order: 1 splash, 2 selection (NEXT), 3 workout settings
+  (GO), 4 selected exercises + timings.
+- Wheel pickers wrap the native `NumberPicker` (`WheelPicker`); labels go through
+  `displayedValues`, not `setFormatter`.
 - Do not commit `.idea/`, `.gradle/`, `.kotlin/`, `build/` output or APKs (see `.gitignore`).
 
 ## Current status (v0.1.0)
-Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, GO button)
--> selected exercises list. 4 unit tests pass. Tested on a physical phone.
+Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, NEXT button)
+-> workout settings (wheel pickers: workout time 10-120 s, default 45; rest time 5-60 s,
+default 15; remembered across restarts; GO button) -> selected exercises list with the timings
+on top. 8 unit tests pass. Screens 1-2 were tested on a physical phone; screen 3 was not yet.
 All 30 exercises have a thumbnail and a full-size picture.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)

@@ -35,7 +35,7 @@ import com.npng.app.ui.components.AssetImage
 fun ExerciseSelectionScreen(
     uiState: ExerciseSelectionUiState,
     onToggleExercise: (Int) -> Unit,
-    onGo: () -> Unit,
+    onNext: () -> Unit,
 ) {
     Scaffold(
         bottomBar = {
@@ -52,14 +52,14 @@ fun ExerciseSelectionScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Button(
-                        onClick = onGo,
+                        onClick = onNext,
                         enabled = uiState.canStart,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(64.dp),
                     ) {
                         Text(
-                            text = stringResource(R.string.go_button),
+                            text = stringResource(R.string.next_button),
                             style = MaterialTheme.typography.headlineSmall,
                         )
                     }

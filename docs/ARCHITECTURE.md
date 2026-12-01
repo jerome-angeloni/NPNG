@@ -12,16 +12,23 @@ app/src/main/java/com/npng/app/
 ├── MainActivity.kt                      Entry point; edge-to-edge, MaterialTheme, NpngNavHost
 ├── data/
 │   ├── Exercise.kt                      data class Exercise(id, name, thumbnail, image)
-│   └── ExerciseRepository.kt            interface + InMemoryExerciseRepository (30 exercises)
+│   ├── ExerciseRepository.kt            interface + InMemoryExerciseRepository (30 exercises)
+│   └── WorkoutSettings.kt               WorkoutSettings (limits/defaults) + repository (SharedPreferences)
 └── ui/
-    ├── components/AssetImage.kt         Composable that loads/downscales/caches images from assets
-    ├── navigation/NpngNavHost.kt        Routes + NavHost + creation of the shared ViewModel
-    ├── splash/SplashScreen.kt           3 s splash, then calls onFinished()
+    ├── components/
+    │   ├── AssetImage.kt                Loads/downscales/caches images from assets
+    │   └── WheelPicker.kt               Wheel picker (wraps the native NumberPicker)
+    ├── navigation/NpngNavHost.kt        Routes + NavHost + creation of the shared ViewModels
+    ├── splash/SplashScreen.kt           Screen 1: 3 s splash, then calls onFinished()
     ├── exercises/
     │   ├── ExerciseSelectionViewModel.kt  UI state + selection logic
-    │   └── ExerciseSelectionScreen.kt     Screen 2 (list + GO button)
-    └── workout/SelectedExercisesScreen.kt Screen 3 (ordered list)
+    │   └── ExerciseSelectionScreen.kt     Screen 2 (list + NEXT button)
+    ├── settings/
+    │   ├── WorkoutSettingsViewModel.kt    Workout/rest time state, clamping, saving
+    │   └── WorkoutSettingsScreen.kt       Screen 3 (two wheel pickers + GO button)
+    └── workout/SelectedExercisesScreen.kt Screen 4 (timings + ordered list)
 app/src/test/.../ExerciseSelectionViewModelTest.kt   Unit tests of selection logic
+app/src/test/.../WorkoutSettingsViewModelTest.kt     Unit tests of defaults, saving, limits
 assets/workouts/                                     Pictures, packaged as assets (see "Images")
 tools/thumbnails_creation.py                         Regenerates the thumbnails from the full pictures
 ```
@@ -59,12 +66,18 @@ ExerciseRepository (data)  --suspend getAll()-->  ExerciseSelectionViewModel
                               NpngNavHost (collectAsStateWithLifecycle)
                                    |                    |
                       ExerciseSelectionScreen   SelectedExercisesScreen
-                      (state + callbacks)       (List<Exercise>)
+                      (state + callbacks)       (List<Exercise>, WorkoutSettings)
         user taps row --> onToggleExercise(id) --> ViewModel.toggleExercise(id)
+
+WorkoutSettingsRepository (SharedPreferences) <--load/save--> WorkoutSettingsViewModel
+                                                     | StateFlow<WorkoutSettings>
+                                                     v
+                              NpngNavHost --> WorkoutSettingsScreen, SelectedExercisesScreen
+        user turns wheel --> onWorkSecondsChange / onRestSecondsChange --> ViewModel.set...
 ```
 
 Screens are **stateless composables**: they receive state and callbacks as parameters.
-Only `NpngNavHost` knows about the ViewModel.
+Only `NpngNavHost` knows about the ViewModels.
 
 ## State
 
@@ -77,19 +90,37 @@ Only `NpngNavHost` knows about the ViewModel.
 `toggleExercise(id)`: if selected -> removed; otherwise appended at the end
 (so re-selecting an exercise puts it last).
 
-## Shared ViewModel between screens 2 and 3
+### Workout settings
 
-`ExerciseSelectionViewModel` is obtained in `NpngNavHost` with `viewModel(factory = ...)`,
-which scopes it to the **Activity**. Both screens read the same instance, so screen 3 sees
-the selection made on screen 2 without passing arguments through navigation routes.
-It is created by an explicit `viewModelFactory { initializer { ... } }`
-(`ExerciseSelectionViewModel.Factory`), which is the place to inject dependencies later.
+`WorkoutSettings(workSeconds, restSeconds)`:
+
+| Value | Min | Max | Default |
+|---|---|---|---|
+| Workout time | 10 s | 120 s | 45 s |
+| Rest time | 5 s | 60 s | 15 s |
+
+Limits and defaults are constants in `WorkoutSettings.kt`. `WorkoutSettingsViewModel` clamps
+every incoming value to its range and **saves on every change**, so the values are remembered
+across screens *and* across app restarts (`SharedPreferencesWorkoutSettingsRepository`, file
+`workout_settings`). Out-of-range stored values are clamped when loaded.
+
+## Shared ViewModels between screens
+
+`ExerciseSelectionViewModel` and `WorkoutSettingsViewModel` are obtained in `NpngNavHost` with
+`viewModel(factory = ...)`, which scopes them to the **Activity**. All screens read the same
+instances, so screen 4 sees the selection made on screen 2 and the timings set on screen 3
+without passing arguments through navigation routes, and going back keeps both.
+They are created by explicit `viewModelFactory { initializer { ... } }` factories
+(`...ViewModel.Factory`), which is the place to inject dependencies later
+(`WorkoutSettingsViewModel.Factory` reads the `Application` from the creation extras).
 
 ## Navigation
 
-String routes in `Routes`: `splash` -> `exercise_selection` -> `selected_exercises`.
+String routes in `Routes`: `splash` -> `exercise_selection` -> `workout_settings` ->
+`selected_exercises` (screens 1 to 4).
 - Splash -> selection uses `popUpTo(SPLASH) { inclusive = true }` so back never returns to the splash.
-- GO -> plain `navigate`; system back returns to selection.
+- NEXT (screen 2) and GO (screen 3) -> plain `navigate`; system back goes one screen back and
+  keeps the selection and the timings.
 
 ## Orientation
 
@@ -101,6 +132,6 @@ String routes in `Routes`: `splash` -> `exercise_selection` -> `selected_exercis
 |---|---|
 | 1000 exercises with muscle/sport/difficulty | Extend `Exercise`; implement `ExerciseRepository` with Room; ViewModel gets filter state |
 | Session screen with the full-size picture | New `ui/session/` package; call `AssetImage(exercise.image, requestedSizePx = <screen width>)` |
-| Timed session | New `ui/session/` package with its own ViewModel (input: ordered list of exercise IDs + durations); new route after GO |
+| Timed session | New `ui/session/` package with its own ViewModel (input: ordered list of exercise IDs + `WorkoutSettings`); new route after GO (screen 4 becomes the start of it) |
 | Dependency injection | Replace `ExerciseSelectionViewModel.Factory` with Hilt when the graph grows |
 | Survive process death | `SavedStateHandle` in the ViewModel for `selectedIds` |

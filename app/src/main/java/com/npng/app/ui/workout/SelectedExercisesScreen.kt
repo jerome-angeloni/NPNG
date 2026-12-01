@@ -16,9 +16,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.npng.app.R
 import com.npng.app.data.Exercise
+import com.npng.app.data.WorkoutSettings
 
 @Composable
-fun SelectedExercisesScreen(exercises: List<Exercise>) {
+fun SelectedExercisesScreen(exercises: List<Exercise>, settings: WorkoutSettings) {
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
@@ -30,6 +31,17 @@ fun SelectedExercisesScreen(exercises: List<Exercise>) {
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(16.dp),
             )
+            Text(
+                text = stringResource(R.string.workout_time_summary, settings.workSeconds),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            Text(
+                text = stringResource(R.string.rest_time_summary, settings.restSeconds),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            )
+            HorizontalDivider()
             LazyColumn {
                 itemsIndexed(items = exercises, key = { _, exercise -> exercise.id }) { index, exercise ->
                     Text(

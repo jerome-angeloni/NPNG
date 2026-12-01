@@ -23,20 +23,29 @@ Look and feel is explicitly NOT a priority yet.
    - Each exercise has an ID (1..30), not shown as such in the list.
    - Tap a row to select / unselect it. The app tracks the **selection order**
      (selected rows show `#1`, `#2`, ...).
-   - Bottom: a "GO" button (64 dp high), enabled only when at least 1 exercise is
+   - Bottom: a "NEXT" button (64 dp high), enabled only when at least 1 exercise is
      selected (up to all of them). It sits above the Android navigation bar.
-4. **Screen 3 – Selected exercises:** shows the selected exercises in the order they were
-   selected. System back returns to screen 2 with the selection preserved.
+4. **Screen 3 – Workout settings:** two wheel pickers, one below the other.
+   - "Workout time": default 45 s, min 10 s, max 120 s (1 s steps).
+   - "Rest time": default 15 s, min 5 s, max 60 s (1 s steps).
+   - Both values are remembered (when going back and forth between screens, and across app
+     restarts). Bottom: a "GO" button (64 dp high) that opens screen 4.
+5. **Screen 4 – Selected exercises:** at the top, the workout time and rest time chosen on
+   screen 3, then the selected exercises in the order they were selected. System back
+   returns to screen 3, and again to screen 2, with the selection and timings preserved.
 
 ## Current status
 
 - Builds and runs; tested manually on a physical phone.
-- 4 unit tests (selection logic) pass.
+- 8 unit tests pass (4 selection logic, 4 workout settings).
+- Screen 3 (wheel pickers) and the NEXT/GO flow were built and unit-tested but not yet
+  checked on a physical phone.
 - Data is a hard-coded in-memory catalogue of 30 exercises.
 - Pictures are bundled for all 30 exercises: a 192x192 WebP thumbnail (120 KB in total) and
   the full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
 - No launcher icon yet (default Android icon), no logo, no custom theme.
-- No persistence: the selection lives only in memory.
+- Persistence: only the workout/rest time is saved (SharedPreferences). The selection of
+  exercises lives only in memory.
 
 ## Known limitations / TODO (small)
 

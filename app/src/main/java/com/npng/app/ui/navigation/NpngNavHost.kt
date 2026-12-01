@@ -9,12 +9,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.npng.app.ui.exercises.ExerciseSelectionScreen
 import com.npng.app.ui.exercises.ExerciseSelectionViewModel
+import com.npng.app.ui.settings.WorkoutSettingsScreen
+import com.npng.app.ui.settings.WorkoutSettingsViewModel
 import com.npng.app.ui.splash.SplashScreen
 import com.npng.app.ui.workout.SelectedExercisesScreen
 
 object Routes {
     const val SPLASH = "splash"
     const val EXERCISE_SELECTION = "exercise_selection"
+    const val WORKOUT_SETTINGS = "workout_settings"
     const val SELECTED_EXERCISES = "selected_exercises"
 }
 
@@ -22,10 +25,14 @@ object Routes {
 fun NpngNavHost() {
     val navController = rememberNavController()
 
-    // Created here (activity scope) so the selection is shared by screens 2 and 3.
+    // Created here (activity scope) so the state is shared by all the screens that need it.
     val selectionViewModel: ExerciseSelectionViewModel =
         viewModel(factory = ExerciseSelectionViewModel.Factory)
     val uiState by selectionViewModel.uiState.collectAsStateWithLifecycle()
+
+    val settingsViewModel: WorkoutSettingsViewModel =
+        viewModel(factory = WorkoutSettingsViewModel.Factory)
+    val settings by settingsViewModel.settings.collectAsStateWithLifecycle()
 
     NavHost(navController = navController, startDestination = Routes.SPLASH) {
         composable(Routes.SPLASH) {
@@ -41,11 +48,22 @@ fun NpngNavHost() {
             ExerciseSelectionScreen(
                 uiState = uiState,
                 onToggleExercise = selectionViewModel::toggleExercise,
+                onNext = { navController.navigate(Routes.WORKOUT_SETTINGS) },
+            )
+        }
+        composable(Routes.WORKOUT_SETTINGS) {
+            WorkoutSettingsScreen(
+                settings = settings,
+                onWorkSecondsChange = settingsViewModel::setWorkSeconds,
+                onRestSecondsChange = settingsViewModel::setRestSeconds,
                 onGo = { navController.navigate(Routes.SELECTED_EXERCISES) },
             )
         }
         composable(Routes.SELECTED_EXERCISES) {
-            SelectedExercisesScreen(exercises = uiState.selectedExercises)
+            SelectedExercisesScreen(
+                exercises = uiState.selectedExercises,
+                settings = settings,
+            )
         }
     }
 }

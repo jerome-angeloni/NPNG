@@ -3,7 +3,14 @@
     <string name="app_name">NPNG</string>
     <string name="splash_title">NPNG</string>
     <string name="select_exercises_title">Select your exercises</string>
+    <string name="next_button">NEXT</string>
     <string name="go_button">GO</string>
     <string name="selected_count">%1$d selected</string>
+    <string name="workout_settings_title">Set your timing</string>
+    <string name="workout_time">Workout time</string>
+    <string name="rest_time">Rest time</string>
+    <string name="seconds_value">%1$d s</string>
+    <string name="workout_time_summary">Workout time: %1$d s</string>
+    <string name="rest_time_summary">Rest time: %1$d s</string>
     <string name="workout_title">Your workout</string>
 </resources>

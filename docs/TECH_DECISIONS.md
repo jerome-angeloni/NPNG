@@ -6,7 +6,7 @@
 |---|---|
 | **Kotlin** | Standard, first-class Android language. |
 | **Jetpack Compose + Material 3** | Modern declarative UI; little boilerplate; easy to restyle later. No XML layouts to maintain. |
-| **Single Activity + Navigation Compose** (string routes) | Simplest navigation for 3 screens. Type-safe routes (kotlinx.serialization) can be adopted when routes get arguments. |
+| **Single Activity + Navigation Compose** (string routes) | Simplest navigation for 4 screens. Type-safe routes (kotlinx.serialization) can be adopted when routes get arguments. |
 | **MVVM + StateFlow** | Lifecycle-aware state holder, survives configuration changes, easily unit-tested. |
 | **Repository interface** | Isolates data source so in-memory list can later become Room/DB/remote without touching the UI. |
 | **Single Gradle module** | Enough for now; split into modules only if build times or boundaries demand it. |
@@ -60,5 +60,14 @@
   The list shows thumbnails only; the 14 MB of full-size pictures are bundled ahead of the
   session screen, which is why the debug APK is ~27 MB. Revisit (compressed/WebP full images,
   or download on demand) before a Play Store release.
+- **Wheel pickers use the native `NumberPicker`** (wrapped by `WheelPicker` via `AndroidView`):
+  Compose Material 3 has no wheel picker, and a hand-made snapping `LazyColumn` is more code
+  and risk than a proven platform widget. Labels like "45 s" are given as `displayedValues`
+  (not `setFormatter`, which leaves the first visible entries unformatted until scrolled).
+  `NumberPicker.setTextColor` only exists from API 29, so on API 26-28 the text keeps the
+  platform default colour (fine with the light base theme).
+- **Workout/rest time are stored in `SharedPreferences`**, not Room/DataStore: two integers,
+  read synchronously when the ViewModel is created, no extra dependency. Move them to the
+  database with the rest of the persistence work if it is introduced.
 - **Bottom bar insets:** the app is edge-to-edge, so the GO button column applies
   `navigationBarsPadding()`; without it the button sits under the Android navigation bar.

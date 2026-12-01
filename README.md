@@ -19,5 +19,6 @@ tools/          Helper scripts (thumbnail generation)
 
 ## Status
 
-Version 0.1.0: splash screen, exercise selection (30 exercises with thumbnails) and the
-selected-exercise list. The timed training session is not implemented yet.
+Version 0.1.0: splash screen, exercise selection (30 exercises with thumbnails), workout and
+rest time settings (wheel pickers) and a summary of the selected exercises with those timings.
+The timed training session is not implemented yet.
