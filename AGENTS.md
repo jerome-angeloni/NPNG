@@ -61,7 +61,7 @@ Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selecti
 -> workout settings (wheel pickers: workout time 10-120 s, default 45; rest time 5-60 s,
 default 15; remembered across restarts; GO button) -> session: start 5 s -> workout/rest per
 exercise (no rest after the last one) -> finish with a random motivational sentence and the list.
-22 unit tests pass. Screens 1-3 tested on a phone; the session screen is not yet.
+22 unit tests pass. All screens tested on a phone.
 All 30 exercises have a thumbnail and a full-size picture.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)
