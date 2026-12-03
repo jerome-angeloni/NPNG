@@ -51,7 +51,7 @@ Run unit tests after any change to ViewModel or data logic.
 - `local.properties` is machine specific and git-ignored; never commit it.
 - `ExerciseSelectionViewModel` and `WorkoutSettingsViewModel` are Activity-scoped and shared by
   the screens (no nav arguments). Screen order: 1 splash, 2 selection (NEXT), 3 workout settings
-  (GO), 4 selected exercises + timings.
+  (GO), 4 session. `SessionViewModel` is scoped to the `session` destination, not the Activity.
 - Wheel pickers wrap the native `NumberPicker` (`WheelPicker`); labels go through
   `displayedValues`, not `setFormatter`.
 - Do not commit `.idea/`, `.gradle/`, `.kotlin/`, `build/` output or APKs (see `.gitignore`).
@@ -59,8 +59,9 @@ Run unit tests after any change to ViewModel or data logic.
 ## Current status (v0.1.0)
 Splash (3 s) -> exercise selection (30 exercises with thumbnail, ordered selection, NEXT button)
 -> workout settings (wheel pickers: workout time 10-120 s, default 45; rest time 5-60 s,
-default 15; remembered across restarts; GO button) -> selected exercises list with the timings
-on top. 8 unit tests pass. All screens tested manually on a physical phone.
+default 15; remembered across restarts; GO button) -> session: start 5 s -> workout/rest per
+exercise (no rest after the last one) -> finish with a random motivational sentence and the list.
+22 unit tests pass. Screens 1-3 tested on a phone; the session screen is not yet.
 All 30 exercises have a thumbnail and a full-size picture.
 
 ## Next steps (not committed, see `docs/PROJECT.md`)

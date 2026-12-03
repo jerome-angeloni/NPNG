@@ -10,7 +10,33 @@
     <string name="workout_time">Workout time</string>
     <string name="rest_time">Rest time</string>
     <string name="seconds_value">%1$d s</string>
-    <string name="workout_time_summary">Workout time: %1$d s</string>
-    <string name="rest_time_summary">Rest time: %1$d s</string>
-    <string name="workout_title">Your workout</string>
+
+    <string name="session_get_ready">Get ready!</string>
+    <string name="session_rest">Rest and breathe</string>
+    <string name="session_up_next">Up next</string>
+    <string name="session_pause">PAUSE</string>
+    <string name="session_resume">RESUME</string>
+    <string name="session_back">Back</string>
+    <string name="session_progress">Workout %1$d of %2$d</string>
+    <plurals name="session_workouts_count">
+        <item quantity="one">%1$d workout</item>
+        <item quantity="other">%1$d workouts</item>
+    </plurals>
+    <string name="session_finish_title">One more workout done! Today we did:</string>
+    <string name="session_quit_title">Quit this workout?</string>
+    <string name="session_quit_confirm">Quit</string>
+    <string name="session_quit_cancel">Cancel</string>
+
+    <!-- Keep the number of items equal to SessionViewModel.MESSAGE_COUNT. -->
+    <string-array name="motivational_messages">
+        <item>Stronger than yesterday.</item>
+        <item>Sweat now, shine later.</item>
+        <item>Your body thanks you.</item>
+        <item>Consistency beats intensity.</item>
+        <item>One more session in the bank.</item>
+        <item>You pushed through. Be proud.</item>
+        <item>That\'s how progress is made.</item>
+        <item>Rest well, you earned it.</item>
+        <item>Same time tomorrow?</item>
+    </string-array>
 </resources>

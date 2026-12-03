@@ -26,9 +26,13 @@ app/src/main/java/com/npng/app/
     ├── settings/
     │   ├── WorkoutSettingsViewModel.kt    Workout/rest time state, clamping, saving
     │   └── WorkoutSettingsScreen.kt       Screen 3 (two wheel pickers + GO button)
-    └── workout/SelectedExercisesScreen.kt Screen 4 (timings + ordered list)
+    └── session/
+        ├── SessionPhase.kt                Start / Workout(index) / Rest(nextIndex) / Finish
+        ├── SessionViewModel.kt            Session state machine + 1 s timer + pause
+        └── SessionScreen.kt               Screen 4: the four phases, back/quit, countdown, PAUSE
 app/src/test/.../ExerciseSelectionViewModelTest.kt   Unit tests of selection logic
 app/src/test/.../WorkoutSettingsViewModelTest.kt     Unit tests of defaults, saving, limits
+app/src/test/.../SessionViewModelTest.kt             Unit tests of the session state machine
 assets/workouts/                                     Pictures, packaged as assets (see "Images")
 tools/thumbnails_creation.py                         Regenerates the thumbnails from the full pictures
 ```
@@ -53,8 +57,10 @@ so nothing is copied into the app module. `tools/thumbnails_creation.py` regener
 thumbnails from `assets/workouts/full/`.
 
 `AssetImage` decodes off the main thread, downsamples to the requested pixel size
-(`inSampleSize`) and keeps results in an `LruCache` (64 entries), so rows scrolling back
-into view are not decoded again. Images are decorative (`contentDescription = null`)
+(`inSampleSize`) and keeps results in an `LruCache` limited by **bytes** (an eighth of the app
+memory budget), so thumbnails and full-size pictures can share it safely and rows scrolling back
+into view are not decoded again. `preloadAsset` warms the cache for the next exercise during
+the rest phase. Images are decorative (`contentDescription = null`)
 because the name is displayed next to them.
 
 ## Layers and data flow
@@ -65,15 +71,18 @@ ExerciseRepository (data)  --suspend getAll()-->  ExerciseSelectionViewModel
                                                      v
                               NpngNavHost (collectAsStateWithLifecycle)
                                    |                    |
-                      ExerciseSelectionScreen   SelectedExercisesScreen
-                      (state + callbacks)       (List<Exercise>, WorkoutSettings)
+                      ExerciseSelectionScreen   WorkoutSettingsScreen
+                      (state + callbacks)       (settings + callbacks)
         user taps row --> onToggleExercise(id) --> ViewModel.toggleExercise(id)
 
 WorkoutSettingsRepository (SharedPreferences) <--load/save--> WorkoutSettingsViewModel
                                                      | StateFlow<WorkoutSettings>
                                                      v
-                              NpngNavHost --> WorkoutSettingsScreen, SelectedExercisesScreen
-        user turns wheel --> onWorkSecondsChange / onRestSecondsChange --> ViewModel.set...
+                              NpngNavHost --> WorkoutSettingsScreen, SessionViewModel
+
+SessionViewModel (exercises + settings snapshot) --> StateFlow<SessionUiState>
+                                                     v
+                                               SessionScreen (phase + countdown + PAUSE)
 ```
 
 Screens are **stateless composables**: they receive state and callbacks as parameters.
@@ -104,6 +113,27 @@ every incoming value to its range and **saves on every change**, so the values a
 across screens *and* across app restarts (`SharedPreferencesWorkoutSettingsRepository`, file
 `workout_settings`). Out-of-range stored values are clamped when loaded.
 
+### Session
+
+`SessionUiState`: the exercise list and timings **copied at creation**, the current
+`SessionPhase`, `remainingSeconds`, `isPaused`, and `messageIndex` (which motivational sentence
+to show). Derived: `currentExercise`, `upcomingExercise` (used by the rest preview and to
+preload the next picture).
+
+Sequence for N exercises, W workout time, R rest time:
+
+```
+Start 5 s -> [Workout 0 (W) -> Rest -> Workout 1 (W) -> ...] -> Workout N-1 (W) -> Finish
+```
+
+- No rest after the last workout. `Finish` has no timer: it stays until the user leaves.
+- One coroutine ticks every second (`delay(1_000)`) while running; `pause()` cancels it and
+  `resume()` starts a new one, so the remaining time is simply frozen.
+- `ON_STOP` (phone call, home screen) pauses automatically and the session **stays paused**
+  until RESUME is pressed. The screen stays on while visible (`View.keepScreenOn`).
+- The motivational sentence index is drawn once, when `Finish` is reached.
+- Total time: `5 + N*W + (N-1)*R`.
+
 ## Shared ViewModels between screens
 
 `ExerciseSelectionViewModel` and `WorkoutSettingsViewModel` are obtained in `NpngNavHost` with
@@ -114,13 +144,21 @@ They are created by explicit `viewModelFactory { initializer { ... } }` factorie
 (`...ViewModel.Factory`), which is the place to inject dependencies later
 (`WorkoutSettingsViewModel.Factory` reads the `Application` from the creation extras).
 
+`SessionViewModel` is different: it is created **inside the `session` destination** with
+`SessionViewModel.factory(exercises, settings)`, so it is scoped to that back stack entry and a
+fresh session starts every time the screen is opened, while surviving configuration changes.
+
 ## Navigation
 
-String routes in `Routes`: `splash` -> `exercise_selection` -> `workout_settings` ->
-`selected_exercises` (screens 1 to 4).
+String routes in `Routes`: `splash` -> `exercise_selection` -> `workout_settings` -> `session`
+(screens 1 to 4).
 - Splash -> selection uses `popUpTo(SPLASH) { inclusive = true }` so back never returns to the splash.
 - NEXT (screen 2) and GO (screen 3) -> plain `navigate`; system back goes one screen back and
   keeps the selection and the timings.
+- During a session, back (arrow or gesture) opens "Quit this workout?"; Quit pops back to the
+  settings screen.
+- On the finish screen, back (no dialog) pops back to the **exercise selection** screen, keeping
+  the selection and the timings, ready for the next workout.
 
 ## Orientation
 
@@ -131,7 +169,8 @@ String routes in `Routes`: `splash` -> `exercise_selection` -> `workout_settings
 | Future feature | Where to hook in |
 |---|---|
 | 1000 exercises with muscle/sport/difficulty | Extend `Exercise`; implement `ExerciseRepository` with Room; ViewModel gets filter state |
-| Session screen with the full-size picture | New `ui/session/` package; call `AssetImage(exercise.image, requestedSizePx = <screen width>)` |
-| Timed session | New `ui/session/` package with its own ViewModel (input: ordered list of exercise IDs + `WorkoutSettings`); new route after GO (screen 4 becomes the start of it) |
+| Session history / saved workouts | Persist `SessionUiState` snapshots and outcomes; add a `history` screen |
+| Sounds or vibration at phase changes | `SessionViewModel` knows every transition; play a tone from a `LaunchedEffect` on `phase` |
+| Resume a session after process death | Persist the session (phase + remaining time) and restore it in `SessionViewModel` |
 | Dependency injection | Replace `ExerciseSelectionViewModel.Factory` with Hilt when the graph grows |
 | Survive process death | `SavedStateHandle` in the ViewModel for `selectedIds` |

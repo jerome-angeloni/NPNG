@@ -20,5 +20,5 @@ tools/          Helper scripts (thumbnail generation)
 ## Status
 
 Version 0.1.0: splash screen, exercise selection (30 exercises with thumbnails), workout and
-rest time settings (wheel pickers) and a summary of the selected exercises with those timings.
-The timed training session is not implemented yet.
+rest time settings (wheel pickers), and a guided session that alternates each exercise's
+picture with rest periods and ends with a summary of the workout.

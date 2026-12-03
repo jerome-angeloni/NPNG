@@ -30,16 +30,29 @@ Look and feel is explicitly NOT a priority yet.
    - "Rest time": default 15 s, min 5 s, max 60 s (1 s steps).
    - Both values are remembered (when going back and forth between screens, and across app
      restarts). Bottom: a "GO" button (64 dp high) that opens screen 4.
-5. **Screen 4 – Selected exercises:** at the top, the workout time and rest time chosen on
-   screen 3, then the selected exercises in the order they were selected. System back
-   returns to screen 3, and again to screen 2, with the selection and timings preserved.
+5. **Screen 4 – Session:** runs the workout automatically, one phase at a time.
+   - `start` 5 s: "Get ready!".
+   - Then, for each selected exercise in the chosen order: `workout` for the workout time
+     (full-size picture of the exercise), followed by `rest` for the rest time
+     ("Rest and breathe", with the thumbnail and name of the next exercise).
+     There is **no rest after the last workout**.
+   - `finish`: a randomly chosen motivational sentence, then "One more workout done!
+     Today we did:" and the list of exercises. It stays until the user leaves.
+   - Every phase shows a large countdown at the top right (except finish), the progress
+     ("Workout 2 of 5") at the bottom left, and a PAUSE/RESUME button at the bottom right
+     (except finish). Pausing stops the whole session.
+   - The screen stays on during the session. Going to the background (phone call, home)
+     pauses the session, which stays paused until RESUME is pressed.
+   - Back (arrow or system gesture) asks "Quit this workout?" and returns to screen 3.
+     Back on the finish screen returns to screen 2 (exercise selection), keeping the
+     selection and the timings.
 
 ## Current status
 
 - Builds and runs; tested manually on a physical phone.
-- 8 unit tests pass (4 selection logic, 4 workout settings).
-- Screens 1 to 4 (including the wheel pickers and the NEXT/GO flow) were checked on a
-  physical phone.
+- 22 unit tests pass (4 selection, 4 workout settings, 14 session state machine).
+- Screens 1 to 3 (wheel pickers, NEXT/GO flow) were checked on a physical phone. The session
+  screen (screen 4) is built and unit-tested but has not been run on a phone yet.
 - Data is a hard-coded in-memory catalogue of 30 exercises.
 - Pictures are bundled for all 30 exercises: a 192x192 WebP thumbnail (120 KB in total) and
   the full-size 832x1248 JPEG (14 MB in total) for the future session screen. The APK is ~27 MB.
@@ -50,7 +63,9 @@ Look and feel is explicitly NOT a priority yet.
 ## Known limitations / TODO (small)
 
 - Selection is lost if Android kills the app process in the background
-  (fix: `SavedStateHandle`).
+  (fix: `SavedStateHandle`). A session in progress is lost in the same case.
+- The session timer ticks once per second, so it can drift slightly over a long session.
+- No sound or vibration at phase changes yet.
 - The Android 12+ system splash (default icon) appears briefly before our 3 s splash screen.
 - No instrumented/UI tests yet.
 - Exercise names are in English and hard-coded in `ExerciseRepository.kt`

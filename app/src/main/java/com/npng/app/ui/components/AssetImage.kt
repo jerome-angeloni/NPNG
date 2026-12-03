@@ -38,18 +38,11 @@ fun AssetImage(
 ) {
     val context = LocalContext.current
     val image by produceState(
-        initialValue = assetPath?.let(AssetBitmapCache::get),
+        initialValue = assetPath?.let { AssetBitmapCache.get(it, requestedSizePx) },
         assetPath,
         requestedSizePx,
     ) {
-        if (assetPath == null) {
-            value = null
-        } else {
-            value = AssetBitmapCache.get(assetPath) ?: withContext(Dispatchers.IO) {
-                decodeAsset(context, assetPath, requestedSizePx)
-                    ?.also { AssetBitmapCache.put(assetPath, it) }
-            }
-        }
+        value = if (assetPath == null) null else loadAsset(context, assetPath, requestedSizePx)
     }
 
     val bitmap = image
@@ -65,7 +58,18 @@ fun AssetImage(
     }
 }
 
+/** Decodes [assetPath] into the cache ahead of time, so the next [AssetImage] shows it at once. */
+suspend fun preloadAsset(context: Context, assetPath: String, requestedSizePx: Int) {
+    loadAsset(context, assetPath, requestedSizePx)
+}
+
 private const val DEFAULT_SIZE_PX = 192
+
+private suspend fun loadAsset(context: Context, path: String, requestedSizePx: Int): ImageBitmap? =
+    AssetBitmapCache.get(path, requestedSizePx) ?: withContext(Dispatchers.IO) {
+        decodeAsset(context, path, requestedSizePx)
+            ?.also { AssetBitmapCache.put(path, requestedSizePx, it) }
+    }
 
 private fun decodeAsset(context: Context, path: String, requestedSizePx: Int): ImageBitmap? =
     runCatching {
@@ -90,14 +94,25 @@ private fun sampleSizeFor(width: Int, height: Int, requestedSizePx: Int): Int {
     return sampleSize
 }
 
+/**
+ * In-memory cache limited by bitmap size (an eighth of the app's memory budget) rather than by
+ * entry count, so small thumbnails and full-size pictures can share it safely.
+ */
 private object AssetBitmapCache {
-    private val cache = LruCache<String, ImageBitmap>(MAX_ENTRIES)
+    private const val BYTES_PER_PIXEL = 4
 
-    fun get(path: String): ImageBitmap? = cache.get(path)
-
-    fun put(path: String, bitmap: ImageBitmap) {
-        cache.put(path, bitmap)
+    private val cache = object : LruCache<String, ImageBitmap>(maxSizeKb()) {
+        override fun sizeOf(key: String, value: ImageBitmap): Int =
+            maxOf(1, value.width * value.height * BYTES_PER_PIXEL / 1024)
     }
 
-    private const val MAX_ENTRIES = 64
+    fun get(path: String, sizePx: Int): ImageBitmap? = cache.get(key(path, sizePx))
+
+    fun put(path: String, sizePx: Int, bitmap: ImageBitmap) {
+        cache.put(key(path, sizePx), bitmap)
+    }
+
+    private fun key(path: String, sizePx: Int) = "$path@$sizePx"
+
+    private fun maxSizeKb() = (Runtime.getRuntime().maxMemory() / 1024 / 8).toInt()
 }

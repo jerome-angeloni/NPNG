@@ -69,5 +69,19 @@
 - **Workout/rest time are stored in `SharedPreferences`**, not Room/DataStore: two integers,
   read synchronously when the ViewModel is created, no extra dependency. Move them to the
   database with the rest of the persistence work if it is introduced.
+- **Session timer = one coroutine, one tick per second.** Simple, pausable by cancelling the
+  job, and testable with virtual time. It can drift by a few hundred ms over a long session;
+  switch to a monotonic deadline (`SystemClock.elapsedRealtime`) if that ever matters.
+- **Pause button is a text button (PAUSE / RESUME)** rather than an icon: the Material
+  `material-icons-core` set has no pause icon and pulling `material-icons-extended` in for one
+  glyph is not worth the size. `material-icons-core` is only used for the back arrow.
+- **The session is not persisted.** Going to the background pauses it and keeps it (the
+  ViewModel lives), but a process death loses it. Saving phase + remaining time is the next
+  step if needed.
+- **`View.keepScreenOn`** keeps the display awake during a session; it is released when the
+  screen leaves.
+- **Image cache is byte-budgeted** (an eighth of the app memory budget, keyed by path + size):
+  full-size pictures are ~832x1248 and would overflow an entry-count-based cache. The next
+  exercise's picture is decoded during the rest phase (`preloadAsset`).
 - **Bottom bar insets:** the app is edge-to-edge, so the GO button column applies
   `navigationBarsPadding()`; without it the button sits under the Android navigation bar.

@@ -9,16 +9,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.npng.app.ui.exercises.ExerciseSelectionScreen
 import com.npng.app.ui.exercises.ExerciseSelectionViewModel
+import com.npng.app.ui.session.SessionScreen
+import com.npng.app.ui.session.SessionViewModel
 import com.npng.app.ui.settings.WorkoutSettingsScreen
 import com.npng.app.ui.settings.WorkoutSettingsViewModel
 import com.npng.app.ui.splash.SplashScreen
-import com.npng.app.ui.workout.SelectedExercisesScreen
 
 object Routes {
     const val SPLASH = "splash"
     const val EXERCISE_SELECTION = "exercise_selection"
     const val WORKOUT_SETTINGS = "workout_settings"
-    const val SELECTED_EXERCISES = "selected_exercises"
+    const val SESSION = "session"
 }
 
 @Composable
@@ -56,13 +57,24 @@ fun NpngNavHost() {
                 settings = settings,
                 onWorkSecondsChange = settingsViewModel::setWorkSeconds,
                 onRestSecondsChange = settingsViewModel::setRestSeconds,
-                onGo = { navController.navigate(Routes.SELECTED_EXERCISES) },
+                onGo = { navController.navigate(Routes.SESSION) },
             )
         }
-        composable(Routes.SELECTED_EXERCISES) {
-            SelectedExercisesScreen(
-                exercises = uiState.selectedExercises,
-                settings = settings,
+        composable(Routes.SESSION) {
+            // Scoped to this back stack entry: a new session starts every time the screen is
+            // opened, with the exercises and timings as they are at that moment.
+            val sessionViewModel: SessionViewModel = viewModel(
+                factory = SessionViewModel.factory(uiState.selectedExercises, settings),
+            )
+            val sessionState by sessionViewModel.uiState.collectAsStateWithLifecycle()
+            SessionScreen(
+                state = sessionState,
+                onPause = sessionViewModel::pause,
+                onResume = sessionViewModel::resume,
+                onQuit = { navController.popBackStack() },
+                onFinishedExit = {
+                    navController.popBackStack(Routes.EXERCISE_SELECTION, inclusive = false)
+                },
             )
         }
     }
