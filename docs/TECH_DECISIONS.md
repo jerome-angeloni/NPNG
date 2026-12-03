@@ -10,7 +10,8 @@
 | **MVVM + StateFlow** | Lifecycle-aware state holder, survives configuration changes, easily unit-tested. |
 | **Repository interface** | Isolates data source so in-memory list can later become Room/DB/remote without touching the UI. |
 | **Single Gradle module** | Enough for now; split into modules only if build times or boundaries demand it. |
-| **No DI framework (yet)** | Only one ViewModel/dependency. Manual factory is explicit and simple. Hilt is a candidate later. |
+| **No DI framework (yet)** | Three ViewModels with hand-written factories (`viewModelFactory { initializer { ... } }`). Explicit and simple at this size; Hilt is a candidate later. |
+| **`material-icons-core`** | Only for the back arrow of the session screen (Material 3 does not pull the icon set in). `material-icons-extended` is deliberately not used. |
 | **Version catalog** (`gradle/libs.versions.toml`) | Single place for dependency/plugin versions. |
 | **Gradle Kotlin DSL** (`*.gradle.kts`) | Type-safe build scripts; Android Studio default. |
 | **Android theme `android:Theme.Material.Light.NoActionBar`** | Avoids the AppCompat/Material Components dependency; Compose draws everything. |
@@ -26,6 +27,7 @@
 | Activity Compose | 1.13.0 |
 | Navigation Compose | 2.10.2 |
 | Lifecycle | 2.11.1 |
+| Material icons (core) | from the Compose BOM |
 | compileSdk | 37.1 (`release(37) { minorApiLevel = 1 }`) |
 | targetSdk | 37 |
 | minSdk | 26 (Android 8.0) |

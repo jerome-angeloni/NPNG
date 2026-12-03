@@ -76,6 +76,7 @@ Look and feel is explicitly NOT a priority yet.
 2. Persist data in a database (Room) and move exercises out of code (seed data / JSON asset).
    Pictures would move to the filesystem/app-specific storage at that point.
 3. Exercise metadata: muscle group(s), sport, difficulty; filtering and search on screen 2.
-4. Session runner: per-exercise duration, timer, auto-advance, pause/stop; keep screen on.
-5. Saved workouts / history.
+4. Session improvements: sound/vibration at phase changes, resume after process death,
+   skip/previous controls, warm-up and cool-down phases.
+5. Saved workouts / history (what was done, when, how long).
 6. Real theme and design, localization, dependency injection if the graph grows (Hilt).
